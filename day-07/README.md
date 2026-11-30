@@ -1,9 +1,6 @@
-# Day 7 | Mon 30 Nov 2026 (IST)
+# Day 7 | Mon 30 Nov 2026 (IST): Testing strategy & quality/release gates (unit, integration, load); test tasks, test results, code coverage with Copilot + MCP
 
-**Domain:** Pipelines
-
-**Topic:** Testing strategy & quality/release gates (unit, integration, load); test tasks, test results, code coverage with Copilot + MCP
-
-**Planned hands-on:** PublishTestResults/coverage in YAML; Actions test report; Copilot-generated tests
-
-_Placeholder: the lesson, cheat sheet, infographic and practice questions get added on the day. See [../PLAN.md](../PLAN.md) and the [AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)._
+- [lesson.md](lesson.md): concepts (testing strategy from local → unit → integration → load, `PublishTestResults@2` and `PublishCodeCoverageResults@2`, diff coverage and the `codecoverage` status policy, job summaries and test reporting in GitHub Actions, Azure Pipelines environment approvals and checks vs GitHub environment protection rules, build validation and required status checks, Azure Load Testing config YAML and fail criteria with cost, Copilot `/tests`, custom instructions and cloud agent, ADO/GitHub MCP test tools), Mermaid diagrams, labs A–E (local Node app with `node:test` JUnit output, a c8 coverage gate and Copilot-generated tests; Azure Load Testing resource with a Locust test against a static website; Azure Pipelines YAML with test/coverage publishing, environment approval, WIF + `az load` and build validation; GitHub Actions job summary, `loadtest` environment with required reviewer, OIDC + `azure/load-testing` and a required-status-check ruleset; MCP and Agent Merge prompts), cleanup, cost notes
+- [cheatsheet.md](cheatsheet.md): one-page summary
+- [infographic.png](infographic.png): visual summary (regenerate with `python3 make_infographic.py`)
+- [practice-questions.md](practice-questions.md): 5 exam-style questions with answers
