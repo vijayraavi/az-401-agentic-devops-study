@@ -1,9 +1,6 @@
-# Day 8 | Tue 1 Dec 2026 (IST)
+# Day 8 | Tue 1 Dec 2026 (IST): Azure Pipelines vs GitHub Actions; agents and runners (Microsoft-hosted, self-hosted, Managed DevOps Pools, GitHub standard/larger/self-hosted); licensing and cost; Azure Pipelines ↔ GitHub integration; triggers
 
-**Domain:** Pipelines
-
-**Topic:** Azure Pipelines vs GitHub Actions; agent/runner infra (Microsoft-hosted, self-hosted, Managed DevOps Pools, larger runners, cost/licences); Azure Pipelines ↔ GitHub repos; trigger rules
-
-**Planned hands-on:** Pipeline on a GitHub repo, path/branch filters, scheduled triggers
-
-_Placeholder: the lesson, cheat sheet, infographic and practice questions get added on the day. See [../PLAN.md](../PLAN.md) and the [AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)._
+- [lesson.md](lesson.md): concepts (choosing Azure Pipelines vs GitHub Actions; Microsoft-hosted agent images and limits, self-hosted agent 4.x and its auth options, Managed DevOps Pools with VNet, custom images, stateful agents and cost; GitHub standard, `ubuntu-slim`, larger and self-hosted runners; Azure DevOps parallel jobs vs GitHub Actions included compute, including Actions minutes used by Copilot cloud agent and code review; GitHub App vs OAuth vs PAT, Checks, `/azp` comments, required checks and fork protection; Azure Pipelines CI/PR/batch/path/tag/scheduled (UTC, `always`) and pipeline-completion triggers; GitHub `push`/`pull_request`/`paths`/`schedule` with timezone/`workflow_dispatch`/`workflow_run`/`concurrency`; Copilot `copilot-setup-steps.yml`, ADO/GitHub MCP pipeline tools), Mermaid diagrams, labs A–F (GitHub App connection + `az401-day8-ci` with branch/path filters, batching, draft PR and a required-check ruleset; UTC schedules and a pipeline-completion trigger showing the default-branch trap; Copilot-drafted GitHub Actions workflows with path negation, tags, concurrency, timezone cron, dispatch and `workflow_run`; optional self-hosted agent and ephemeral GitHub runner; optional Managed DevOps Pool; MCP prompts), cleanup, cost notes
+- [cheatsheet.md](cheatsheet.md): one-page summary
+- [infographic.png](infographic.png): visual summary (regenerate with `python3 make_infographic.py`)
+- [practice-questions.md](practice-questions.md): 5 exam-style questions with answers
