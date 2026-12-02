@@ -1,9 +1,24 @@
-# Day 9 | Wed 2 Dec 2026 (IST)
+# Day 9 | Wed 2 Dec 2026 (IST): Multi-stage YAML, dependsOn/conditions, matrix and parallelism, templates, variables and variable groups, environments with checks and approvals, YAML with Copilot, GitHub Agentic Workflows
 
-**Domain:** Pipelines
-
-**Topic:** Multi-stage YAML, `dependsOn`/conditions, matrix/parallelism, templates, variables & variable groups, environments with checks/approvals; YAML via Copilot; **GitHub Agentic Workflows** (`gh aw`)
-
-**Planned hands-on:** Template-based 3-stage pipeline with environment approval; first agentic workflow
-
-_Placeholder: the lesson, cheat sheet, infographic and practice questions get added on the day. See [../PLAN.md](../PLAN.md) and the [AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)._
+- [lesson.md](lesson.md): concepts and labs.
+  - **Concepts:**
+    - Stage and job order (`dependsOn`, default `succeeded()`, custom conditions, `trigger: manual`, `isSkippable`, out-of-order stage runs).
+    - Output variables across jobs and stages (`dependencies` vs `stageDependencies`).
+    - ADO matrix, `maxParallel`, `parallel` slicing and parallel-job limits.
+    - `${{ }}` vs `$[ ]` vs `$( )` and runtime parameters.
+    - `template` includes vs `extends`, typed parameters (`stepList`, `object`), templates from other repos, security templates and the **Required template** check.
+    - Variable precedence, variable groups (authorization, secrets via `env:`, Key Vault).
+    - ADO environments, deployment jobs, approvals and check order vs GitHub environments (required reviewers, wait timer, branch rules, public-repo requirement on Free/Pro).
+    - Reusable workflows vs composite actions, GitHub matrix, `needs`/`if`.
+    - GitHub Agentic Workflows (GA 28 Oct 2026): Markdown → `gh aw compile` → `.lock.yml`, frontmatter, safe-outputs, threat detection, `COPILOT_GITHUB_TOKEN` for personal repos.
+    - Copilot path-specific instructions for pipeline YAML, and the Pipelines Preview API.
+  - Mermaid diagrams.
+  - **Labs A–D:**
+    - A: Azure DevOps `extends`-based 3-stage pipeline (matrix build, output variable, `${{ each }}` deploy stages, two variable groups, Approval + Required template checks on `az401-day9-prod`, final-YAML preview, `deployProd=false`, blocked bypass pipeline).
+    - B: GitHub equivalent with composite action, matrix, reusable deploy workflow and protected `day9-dev`/`day9-prod` environments, plus an optional fail-fast demo.
+    - C: first agentic workflow, a PR pipeline-YAML reviewer with `safe-outputs: add-comment`, `gh aw logs`/`audit`.
+    - D: optional Copilot + MCP prompts.
+  - User-run cleanup and cost notes.
+- [cheatsheet.md](cheatsheet.md): one-page summary
+- [infographic.png](infographic.png): visual summary (regenerate with `python3 make_infographic.py`)
+- [practice-questions.md](practice-questions.md): 5 exam-style questions with answers

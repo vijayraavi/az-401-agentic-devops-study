@@ -30,7 +30,7 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | Azure DevOps **remote** MCP Server (GA; `https://mcp.dev.azure.com/{org}`; Entra-backed orgs only) | https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server?view=azure-devops, https://devblogs.microsoft.com/devops/azure-devops-remote-mcp-server-ga/ |
 | GitHub remote MCP server (`https://api.githubcopilot.com/mcp/`, toolsets, read-only) | https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md |
 | Copilot agents (cloud agent, agent mode, CLI, Copilot app) | https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents |
-| GitHub Agentic Workflows (`gh aw`, Markdown → `.lock.yml`, safe-outputs) | https://github.com/github/gh-aw, https://github.github.com/gh-aw/setup/cli/ |
+| GitHub Agentic Workflows (`gh aw`, Markdown → `.lock.yml`, safe-outputs) | https://github.com/github/gh-aw, https://github.github.com/gh-aw/setup/cli/, https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/ |
 | Azure Boards ↔ GitHub (`AB#` links and state transitions) | https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github?view=azure-devops |
 | Workload identity federation service connections | https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure?view=azure-devops |
 | GitHub Actions OIDC to Azure | https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect |
@@ -42,8 +42,8 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-08/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-09 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-09/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-10 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
