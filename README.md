@@ -33,7 +33,7 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | GitHub Agentic Workflows (`gh aw`, Markdown → `.lock.yml`, safe-outputs) | https://github.com/github/gh-aw, https://github.github.com/gh-aw/setup/cli/, https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/ |
 | Azure Boards ↔ GitHub (`AB#` links and state transitions) | https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github?view=azure-devops |
 | Workload identity federation service connections | https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure?view=azure-devops |
-| GitHub Actions OIDC to Azure | https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect |
+| GitHub Actions OIDC to Azure (`azure/login@v3`, immutable subject claims) | https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect, https://docs.github.com/en/actions/reference/security/oidc |
 | Azure SRE Agent (GA) | https://learn.microsoft.com/en-us/azure/sre-agent/overview |
 | Microsoft Foundry | https://learn.microsoft.com/en-us/azure/ai-foundry/ |
 
@@ -42,8 +42,8 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-09/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-10 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-10/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-11 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
@@ -76,7 +76,7 @@ Rules: YAML pipelines only (no classic release), workload identity federation / 
 | 07 | Mon 30 Nov | Pipelines | Testing strategy & quality/release gates (unit, integration, load); test tasks, test results, code coverage with Copilot + MCP | PublishTestResults/coverage in YAML; Actions test report; Copilot-generated tests |
 | 08 | Tue 1 Dec | Pipelines | Azure Pipelines vs GitHub Actions; agent/runner infra (Microsoft-hosted, self-hosted, Managed DevOps Pools, larger runners, cost/licences); Azure Pipelines ↔ GitHub repos; trigger rules | Pipeline on a GitHub repo, path/branch filters, scheduled triggers |
 | 09 | Wed 2 Dec | Pipelines | Multi-stage YAML, `dependsOn`/conditions, matrix/parallelism, templates, variables & variable groups, environments with checks/approvals; YAML via Copilot; **GitHub Agentic Workflows** (`gh aw`) | Template-based 3-stage pipeline with environment approval; first agentic workflow |
-| 10 | Thu 3 Dec | Pipelines | Deployment strategies (blue-green, canary, ring, progressive exposure, feature flags, A/B), dependency ordering, slots/swap, rolling, hotfix path, resiliency; containers/binaries/scripts/DB tasks | App Service F1/B1 slot swap (cleanup same day), container deploy via OIDC |
+| 10 | Thu 3 Dec | Pipelines | Deployment strategies (blue-green, canary, ring, progressive exposure, feature flags, A/B), dependency ordering, slots/swap, rolling, hotfix path, resiliency; containers/binaries/scripts/DB tasks | App Service S1 slot swap (F1/B1 have no slots; cleanup same day), container deploy via OIDC |
 | 11 | Fri 4 Dec | Pipelines | IaC & config management (Bicep, what-if, deployment stacks); maintaining pipelines (failure rate, duration, flaky tests, cost/time optimisation, retention) | Bicep deploy from YAML + Actions, retention policy settings, pipeline analytics |
 | 12 | Sat 5 Dec | Security | AuthN/AuthZ: service principal vs managed identity, **workload identity federation** service connections, GitHub OIDC, GitHub Apps vs `GITHUB_TOKEN` vs PATs, ADO permissions/access levels/teams | WIF service connection + Actions `azure/login` with OIDC |
 | 13 | Sun 6 Dec | Security | Sensitive info: Key Vault in Pipelines & Actions, secrets/keys/certs, secure files, GitHub secrets/environments, leakage prevention | Key Vault (RBAC) → variable group & Actions, log masking demo |
