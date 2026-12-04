@@ -34,6 +34,8 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | Azure Boards ↔ GitHub (`AB#` links and state transitions) | https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github?view=azure-devops |
 | Workload identity federation service connections | https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure?view=azure-devops |
 | GitHub Actions OIDC to Azure (`azure/login@v3`, immutable subject claims) | https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect, https://docs.github.com/en/actions/reference/security/oidc |
+| Bicep deployment stacks + stack what-if (`az stack`, `az stack-whatif`), Azure Verified Modules | https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks, https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if, https://learn.microsoft.com/en-us/community/content/azure-verified-modules |
+| Pipeline retention (Azure Pipelines project-level + leases; GitHub Actions retention incl. runs/checks since 1 Oct 2026) | https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/retention?view=azure-devops, https://github.blog/changelog/2026-07-17-actions-retention-will-cover-checks-workflow-runs-and-statuses/ |
 | Azure SRE Agent (GA) | https://learn.microsoft.com/en-us/azure/sre-agent/overview |
 | Microsoft Foundry | https://learn.microsoft.com/en-us/azure/ai-foundry/ |
 
@@ -42,8 +44,8 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-10/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-11 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-11/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-12 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan

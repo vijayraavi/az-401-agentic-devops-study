@@ -1,9 +1,22 @@
-# Day 11 | Fri 4 Dec 2026 (IST)
+# Day 11 | Fri 4 Dec 2026 (IST): IaC & configuration management (Bicep, linter, what-if, deployment stacks, AVM, App Configuration) and maintaining pipelines (failure rate, duration, flaky tests, cost/time optimisation, retention)
 
-**Domain:** Pipelines
-
-**Topic:** IaC & config management (Bicep, what-if, deployment stacks); maintaining pipelines (failure rate, duration, flaky tests, cost/time optimisation, retention)
-
-**Planned hands-on:** Bicep deploy from YAML + Actions, retention policy settings, pipeline analytics
-
-_Placeholder: the lesson, cheat sheet, infographic and practice questions get added on the day. See [../PLAN.md](../PLAN.md) and the [AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)._
+- [lesson.md](lesson.md): concepts and labs.
+  - **Concepts:**
+    - IaC strategy: Bicep (declarative, idempotent), linter rules in `bicepconfig.json` as a CI gate, Azure Verified Modules from `br/public:avm/...`, `.bicepparam`, build-once artifacts.
+    - Preview options: `az deployment … what-if` (limits, `--confirm-with-what-if`), **deployment stack what-if** (`az stack-whatif group create`: Delete/Detach predictions, drift), snapshots.
+    - Deployment stacks: `--action-on-unmanage` (detachAll / deleteResources / deleteAll), `--deny-settings-mode` (none / denyDelete / denyWriteAndDelete), roles, complete mode deprecation.
+    - Deploying Bicep from pipelines: `AzureCLI@2`, `BicepDeploy@0`, `AzureResourceManagerTemplateDeployment@3`, `azure/login@v3` OIDC, `azure/bicep-deploy@v2`.
+    - Configuration management: App Configuration import/export tasks (roles, labels, `disableLocalAuth`), Azure Machine Configuration (Automation State Configuration retires 30 Sep 2027).
+    - Pipeline health: ADO Analytics tab + OData (pass rate, duration percentiles), flaky test management; GitHub Actions Performance/Usage Metrics, rerun failed jobs.
+    - Optimisation: `Cache@2` / `actions/cache`, shallow fetch, timeouts, concurrency, agent choice, free-tier limits.
+    - Retention: Azure Pipelines project-level settings, retention leases, REST; GitHub artifact/log retention (now also runs, checks, statuses), `retention-days`, cache limits.
+    - Copilot + Bicep MCP server, and what changed recently.
+  - Mermaid diagrams.
+  - **Labs A–C:**
+    - A: Azure DevOps. WIF service connection with **Azure Deployment Stack Owner** + **App Configuration Data Owner**, 3-stage YAML: lint/build once (Bicep module cache) → stack what-if on the Extensions tab → environment approval → `az stack group create` (`deleteResources` + `denyDelete`) → App Configuration import. Then a lint failure, deny-blocked delete, drift detection, removing a resource (Delete), retention settings + a lease via REST, and OData pass-rate/duration queries.
+    - B: GitHub. User-assigned identity + OIDC federated credentials per environment; workflow lint (actions/cache) → what-if in the job summary → required reviewer → stack (`detachAll`, deny none); tag change (Modify), lint failure + `gh run rerun --failed`, removing a resource (Detach); retention and cache settings via `gh api`; Actions metrics + failure-rate query.
+    - C (optional): `BicepDeploy@0` and `azure/bicep-deploy@v2` stack snippets, Bicep MCP server prompts.
+  - User-run cleanup (stack delete with `deleteResources`, then both resource groups; restore retention settings; delete leases, pipeline, environments, variables, branches) and cost notes: ≈ ₹0.
+- [cheatsheet.md](cheatsheet.md): one-page summary
+- [infographic.png](infographic.png): visual summary (regenerate with `python3 make_infographic.py`)
+- [practice-questions.md](practice-questions.md): 5 exam-style questions with answers

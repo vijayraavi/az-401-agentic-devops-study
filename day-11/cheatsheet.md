@@ -1,0 +1,42 @@
+# Day 11 Cheat Sheet: IaC & configuration management, maintaining pipelines (Domain 3)
+
+**Exam skills** ([AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)): recommend an IaC + configuration management strategy · implement config management for app infrastructure · monitor pipeline health (failure rate, duration, flaky tests) · optimise for cost/time/performance/reliability · design retention for artifacts and dependencies.
+
+**Bicep basics** ([linter](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter), [modules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules), [parameters files](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameter-files))
+- Declarative + idempotent. Linter rules in `bicepconfig.json`; `level: error` **fails** `az bicep lint` / `build` → CI gate. `--diagnostics-format sarif` for code scanning.
+- Modules from the public registry: `br/public:avm/res/<provider>/<type>:<version>` (**AVM** = Azure Verified Modules: resource, pattern, utility). Pin versions. Restore cache on Linux: `~/.bicep`.
+- `.bicepparam` (`using './main.bicep'`) needs CLI 2.53+ / Bicep 0.22+. `az bicep build-params` → ARM JSON.
+
+**Preview** ([what-if](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if), [stack what-if](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks-what-if))
+- `az deployment group|sub|mg|tenant what-if` · `-c/--confirm-with-what-if` · `--no-pretty-print` (JSON). Can't evaluate `reference()`, `listKeys()`, `newGuid()`/`utcNow()`, secure params.
+- `az stack-whatif group create --stack-id … --action-on-unmanage … --deny-settings-mode … --retention-interval PT3H`: adds **Delete / Detach** predictions + **drift**; result is an ARM resource (list/show/delete); the stack needn't exist yet.
+
+**Deployment stacks** ([stacks](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks), [modes](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes))
+- `az stack group|sub|mg create` (CLI 2.61.0+). Both **required**: `--action-on-unmanage detachAll | deleteResources | deleteAll` and `--deny-settings-mode none | denyDelete | denyWriteAndDelete`.
+- Deny = deny assignment (control plane only), up to 5 excluded principals / 200 excluded actions, `--deny-settings-apply-to-child-scopes`. Roles: **Azure Deployment Stack Contributor** (no deny mgmt) / **Owner**.
+- Update = rerun `create … --yes`. Delete needs `--action-on-unmanage`. **Complete mode is being deprecated → use stacks** for clean-up of removed resources. Incremental (default) can reset properties you omit.
+
+**Pipeline deploy options** ([Bicep in Azure Pipelines](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/add-template-to-azure-pipelines), [azure/bicep-deploy](https://github.com/Azure/bicep-deploy), [Bicep + GitHub Actions](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-github-actions))
+- ADO: `AzureCLI@2` (any `az`), **`BicepDeploy@0`** (`type: deployment|deploymentStack`, `operation: create|whatIf|validate`, agent 2.144.0+), `AzureResourceManagerTemplateDeployment@3` (`.bicepparam` from 3.235.0). Service connection = **workload identity federation**.
+- GitHub: `azure/login@v3` (OIDC, `id-token: write`) + `az …` or **`azure/bicep-deploy@v2`** (stacks: `create|delete|validate|whatIf`, `action-on-unmanage-resources: delete|detach`).
+- Pattern: lint/build once → artifact → what-if → **approval** (ADO environment check / GitHub required reviewer) → apply the **same** artifact.
+
+**Configuration management** ([import task](https://learn.microsoft.com/en-us/azure/azure-app-configuration/azure-pipeline-import-task), [export task](https://learn.microsoft.com/en-us/azure/azure-app-configuration/azure-pipeline-export-task), [soft delete](https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-soft-delete), [Machine Configuration](https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview), [State Configuration retirement](https://learn.microsoft.com/en-us/azure/automation/automation-dsc-overview))
+- Infra in Bicep; **app settings in App Configuration** (labels per env, Key Vault refs). `AzureAppConfigurationImport@10` needs **Data Owner**; `…Export@10` needs **Data Reader**. `disableLocalAuth: true` → Entra only.
+- Free tier: one store per subscription, no soft delete (Standard/Premium have it). OS/guest config: **Azure Machine Configuration** (via Azure Policy; combines DSC extension + Automation State Configuration, which retires **30 Sep 2027**).
+
+**Pipeline health** ([pipeline reports](https://learn.microsoft.com/en-us/azure/devops/pipelines/reports/pipelinereport?view=azure-devops), [flaky tests](https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management?view=azure-devops), [Actions metrics](https://docs.github.com/en/actions/concepts/metrics))
+- ADO **Analytics** tab: pass rate (failure trend, **top failing tasks**), test failures, duration (top tasks), default 14 days. OData `_odata/v3.0-preview/PipelineRuns` (counts, `percentile_cont(TotalDurationSeconds, …)`).
+- Flaky (ADO): **Project settings → Pipelines → Test management**; system detection = fail then pass on rerun in the same run; option to **exclude flaky tests from the summary** (VSTest / Publish Test Results); custom via Result Meta Data API.
+- GitHub: **Insights → Actions Performance Metrics** (run/queue time, failure rate) + Usage Metrics; rerun failed jobs up to **30 days** (`gh run rerun <id> --failed [--debug]`); no built-in flaky flag.
+
+**Optimise** ([ADO caching](https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching?view=azure-devops), [GH caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), [parallel jobs](https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs?view=azure-devops), [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax))
+- `Cache@2`: immutable keys, scoped pipeline + branch, PR runs read target branch, evicted after **7 days** unused. Artifacts = hand-off between jobs; cache = speed-up only.
+- `actions/cache@v6`: **10 GB/repo** default, evicted after 7 days unused; low-trust events (e.g. `pull_request_target`) get read-only caches.
+- Shallow fetch (`fetchDepth: 1` / `fetch-depth: 1`), path filters, `timeoutInMinutes` / `timeout-minutes` (GH default 360), `concurrency` (`cancel-in-progress: false` for deploys), parallel jobs/matrix, right agent (Microsoft-hosted, **Managed DevOps Pools**, larger runners cost money). ADO free tier: 1 job, 60 min/run, 1,800 min/month.
+
+**Retention** ([ADO retention](https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/retention?view=azure-devops), [Leases - Add](https://learn.microsoft.com/en-us/rest/api/azure/devops/build/leases/add?view=azure-devops-rest-7.1), [repo Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository), [changelog](https://github.blog/changelog/2026-07-17-actions-retention-will-cover-checks-workflow-runs-and-statuses/))
+- ADO: **Project settings → Pipelines → Settings** (runs days, artifacts days ≤ runs, PR runs, recent runs per protected branch); **per-pipeline retention isn't supported**; only succeeded/partially succeeded runs count for "recent"; runs daily. **Retention leases** (REST `_apis/build/retention/leases`, `daysValid` > 36500 = forever) or *Retain*. Packages → feed retention. REST `GET/PATCH _apis/build/retention`.
+- GitHub: default **90 days**; public 1–90, private 1–400; not retroactive; per-artifact `retention-days` ≤ repo limit; since **1 Oct 2026** also checks, workflow runs, statuses. REST `…/actions/permissions/artifact-and-log-retention` `{"days":N}`; cache: `…/actions/cache/retention-limit`, `…/storage-limit`, `…/usage`; `gh cache list|delete`.
+
+**AI for IaC** ([Bicep MCP server](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-mcp-server)): Bicep MCP server in VS Code Bicep 0.40.2+ (best practices, AVM metadata, schemas, diagnostics, snapshots). It doesn't deploy, so review the output, then lint and run what-if.
