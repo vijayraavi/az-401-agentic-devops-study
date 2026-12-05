@@ -38,14 +38,17 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | Pipeline retention (Azure Pipelines project-level + leases; GitHub Actions retention incl. runs/checks since 1 Oct 2026) | https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/retention?view=azure-devops, https://github.blog/changelog/2026-07-17-actions-retention-will-cover-checks-workflow-runs-and-statuses/ |
 | Azure SRE Agent (GA) | https://learn.microsoft.com/en-us/azure/sre-agent/overview |
 | Microsoft Foundry | https://learn.microsoft.com/en-us/azure/ai-foundry/ |
+| Automating WIF service connections (`az devops service-endpoint create`, `creationMode: Manual`, Entra issuer; Azure DevOps issuer retires 1 Jul 2027) | https://learn.microsoft.com/en-us/azure/devops/pipelines/release/automate-service-connections?view=azure-devops |
+| GitHub App installation tokens (`actions/create-github-app-token@v3`) and `GITHUB_TOKEN` permissions | https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app, https://github.com/actions/create-github-app-token, https://docs.github.com/en/actions/concepts/security/github_token |
+| Azure DevOps PATs (global PAT retirement, policies) and Microsoft Entra tokens | https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/manage-pats-with-policies-for-administrators?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/cli/entra-tokens?view=azure-devops |
 
 ## Repo layout
 
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-11/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-12 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-12/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-13 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
