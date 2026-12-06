@@ -41,14 +41,18 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | Automating WIF service connections (`az devops service-endpoint create`, `creationMode: Manual`, Entra issuer; Azure DevOps issuer retires 1 Jul 2027) | https://learn.microsoft.com/en-us/azure/devops/pipelines/release/automate-service-connections?view=azure-devops |
 | GitHub App installation tokens (`actions/create-github-app-token@v3`) and `GITHUB_TOKEN` permissions | https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app, https://github.com/actions/create-github-app-token, https://docs.github.com/en/actions/concepts/security/github_token |
 | Azure DevOps PATs (global PAT retirement, policies) and Microsoft Entra tokens | https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/manage-pats-with-policies-for-administrators?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/cli/entra-tokens?view=azure-devops |
+| Azure Key Vault RBAC default (API 2026-02-01; older API versions retire 27 Feb 2027), soft delete | https://learn.microsoft.com/en-us/azure/key-vault/general/access-control-default, https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview |
+| Key Vault in Azure Pipelines (linked variable groups, `AzureKeyVault@2`), secret variables, secure files | https://learn.microsoft.com/en-us/azure/devops/pipelines/library/link-variable-groups-to-key-vaults?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-key-vault-v2?view=azure-pipelines, https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files?view=azure-devops |
+| GitHub Actions secrets and environments, Key Vault in Actions | https://docs.github.com/en/actions/reference/security/secrets, https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments, https://learn.microsoft.com/en-us/azure/developer/github/github-actions-key-vault |
+| Copilot cloud agent secrets and variables (Agents secrets, since 8 May 2026) | https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables, https://github.blog/changelog/2026-05-08-more-flexible-secrets-and-variables-for-copilot-cloud-agent/ |
 
 ## Repo layout
 
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-12/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-13 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-13/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-14 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
