@@ -45,14 +45,20 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | Key Vault in Azure Pipelines (linked variable groups, `AzureKeyVault@2`), secret variables, secure files | https://learn.microsoft.com/en-us/azure/devops/pipelines/library/link-variable-groups-to-key-vaults?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-key-vault-v2?view=azure-pipelines, https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files?view=azure-devops |
 | GitHub Actions secrets and environments, Key Vault in Actions | https://docs.github.com/en/actions/reference/security/secrets, https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments, https://learn.microsoft.com/en-us/azure/developer/github/github-actions-key-vault |
 | Copilot cloud agent secrets and variables (Agents secrets, since 8 May 2026) | https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/configure-secrets-and-variables, https://github.blog/changelog/2026-05-08-more-flexible-secrets-and-variables-for-copilot-cloud-agent/ |
+| GitHub Advanced Security products (Secret Protection $19 / Code Security $30 per active committer; free features on public repos), push protection | https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security, https://github.com/security/plans, https://docs.github.com/en/code-security/concepts/secret-security/push-protection |
+| CodeQL default setup, Copilot Autofix, SARIF upload (REST) | https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-default-setup-for-code-scanning, https://docs.github.com/en/code-security/concepts/code-scanning/copilot-autofix-for-code-scanning, https://docs.github.com/en/rest/code-scanning/code-scanning |
+| Dependabot alerts/security updates and the dependency review action (`actions/dependency-review-action@v5`) | https://docs.github.com/en/code-security/concepts/supply-chain-security/about-dependabot-security-updates, https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configuring-the-dependency-review-action, https://github.com/actions/dependency-review-action/releases |
+| GitHub Advanced Security for Azure DevOps (enablement, active-committer billing, CodeQL default/advanced setup, dependency scanning, Publish task, PR status checks) | https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-billing?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-code-scanning?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-282-update |
+| Defender for Cloud DevOps security connectors (Azure DevOps, GitHub; foundational vs Defender CSPM; `az security security-connector` preview) | https://learn.microsoft.com/en-us/azure/defender-for-cloud/devops-support, https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-devops, https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-github, https://learn.microsoft.com/en-us/cli/azure/security/security-connector |
+| Secret scanning for AI agents (GitHub MCP server `run_secret_scanning`, Copilot cloud agent security validation) | https://docs.github.com/en/code-security/how-tos/use-ghas-with-ai-coding-agents/scan-for-secrets-with-github-mcp-server, https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations |
 
 ## Repo layout
 
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-13/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-14 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-14/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-15 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
