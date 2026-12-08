@@ -51,14 +51,20 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | GitHub Advanced Security for Azure DevOps (enablement, active-committer billing, CodeQL default/advanced setup, dependency scanning, Publish task, PR status checks) | https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-billing?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-code-scanning?view=azure-devops, https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-282-update |
 | Defender for Cloud DevOps security connectors (Azure DevOps, GitHub; foundational vs Defender CSPM; `az security security-connector` preview) | https://learn.microsoft.com/en-us/azure/defender-for-cloud/devops-support, https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-devops, https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-github, https://learn.microsoft.com/en-us/cli/azure/security/security-connector |
 | Secret scanning for AI agents (GitHub MCP server `run_secret_scanning`, Copilot cloud agent security validation) | https://docs.github.com/en/code-security/how-tos/use-ghas-with-ai-coding-agents/scan-for-secrets-with-github-mcp-server, https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations |
+| Azure DevOps flow dashboards (Lead Time / Cycle Time / CFD widgets, field criteria, Dashboards REST) and pipeline Analytics reports | https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time?view=azure-devops, https://learn.microsoft.com/en-us/rest/api/azure/devops/dashboard/dashboards/create?view=azure-devops-rest-7.1, https://learn.microsoft.com/en-us/azure/devops/pipelines/reports/pipelinereport?view=azure-devops |
+| Logs Ingestion API with Direct data collection rules (no DCE; Monitoring Metrics Publisher on the DCR; TLS 1.2+ since 1 Mar 2026) | https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview, https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-endpoint-overview |
+| Azure DevOps audit streaming to Azure Monitor Logs (`AzureDevOpsAuditing`, preview) | https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-streaming?view=azure-devops |
+| GitHub Projects insights (current vs historical charts) and Actions Usage/Performance Metrics | https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects, https://docs.github.com/en/actions/how-tos/administer/view-metrics |
+| Log search alerts, action groups and Azure Monitor pricing; Azure Monitor dashboards with Grafana (free) | https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types, https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups, https://azure.microsoft.com/en-us/pricing/details/monitor/, https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/visualize-grafana-overview |
+| Alerts for pipeline/workflow events (ADO notifications and service hooks, GitHub workflow-run notifications, `workflow_run`) | https://learn.microsoft.com/en-us/azure/devops/service-hooks/events?view=azure-devops, https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs, https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run |
 
 ## Repo layout
 
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-14/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-15 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-15/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-16 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
