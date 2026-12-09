@@ -57,14 +57,18 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | GitHub Projects insights (current vs historical charts) and Actions Usage/Performance Metrics | https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects, https://docs.github.com/en/actions/how-tos/administer/view-metrics |
 | Log search alerts, action groups and Azure Monitor pricing; Azure Monitor dashboards with Grafana (free) | https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types, https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups, https://azure.microsoft.com/en-us/pricing/details/monitor/, https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/visualize-grafana-overview |
 | Alerts for pipeline/workflow events (ADO notifications and service hooks, GitHub workflow-run notifications, `workflow_run`) | https://learn.microsoft.com/en-us/azure/devops/service-hooks/events?view=azure-devops, https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs, https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run |
+| Azure SRE Agent setup, run modes (Review/Autonomous; response plans default to Autonomous), permissions, audit (`customEvents`), AAU pricing (always-on until delete; 30-day evaluation), `az sre` CLI (preview) | https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up, https://learn.microsoft.com/en-us/azure/sre-agent/run-modes, https://learn.microsoft.com/en-us/azure/sre-agent/audit-agent-actions, https://learn.microsoft.com/en-us/azure/sre-agent/pricing-billing, https://learn.microsoft.com/en-us/azure/sre-agent/evaluate, https://learn.microsoft.com/en-us/azure/sre-agent/get-started-cli |
+| Azure Copilot Observability Agent (GA; chat, deep investigations, AAC billing; agent resource and autonomous operations preview) and Azure Copilot monitoring prompts | https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-overview, https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-deep-investigations, https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-billing, https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-resource, https://learn.microsoft.com/en-us/azure/copilot/get-monitoring-information |
+| Application Insights with the Microsoft OpenTelemetry Distro (`microsoft-opentelemetry`), cloud role name/instance, distributed trace correlation, Application map | https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-enable, https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-configuration, https://learn.microsoft.com/en-us/azure/azure-monitor/app/data-model-complete, https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-map |
+| GitHub Copilot cloud agent session logs (Agents tab, `gh agent-task` preview), hooks, agentic audit log events | https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents, https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-from-cli, https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks, https://docs.github.com/en/copilot/reference/enterprise-administrators/agentic-audit-log-events |
 
 ## Repo layout
 
 ```
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
-day-01 … day-15/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-16 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-01 … day-16/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
+day-17 … day-19/   README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan

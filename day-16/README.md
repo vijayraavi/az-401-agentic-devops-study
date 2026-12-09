@@ -1,9 +1,24 @@
-# Day 16 | Wed 9 Dec 2026 (IST)
+# Day 16 | Wed 9 Dec 2026 (IST): Instrumentation (AI agents for ops: Azure SRE Agent, Azure Copilot observability agent; App Insights distributed tracing; CPU/mem/disk/network analysis; Copilot agent logs; KQL & natural-language queries)
 
-**Domain:** Instrumentation
-
-**Topic:** AI agents for ops: Azure SRE Agent, Azure Copilot observability agent; App Insights distributed tracing; CPU/mem/disk/network analysis; Copilot agent logs; KQL & natural-language queries
-
-**Planned hands-on:** KQL drills, SRE Agent walkthrough (docs/demo), Copilot session logs
-
-_Placeholder: the lesson, cheat sheet, infographic and practice questions get added on the day. See [../PLAN.md](../PLAN.md) and the [AZ-401 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)._
+- [lesson.md](lesson.md): concepts and labs.
+  - **Concepts:**
+    - Three Azure AI helpers compared:
+      - **Azure Copilot** (free NL → KQL).
+      - **Copilot Observability Agent** (GA): chat and six-stage deep investigation with no resource, billed in AAC. The agent resource and autonomous operations are preview.
+      - **Azure SRE Agent** (GA): a deployed agent with UAMI, Reader/Privileged access, Review vs Autonomous run modes (response plans default to Autonomous), and Administrator approvals.
+    - SRE Agent operations: incident response plans, GitHub close-the-loop, `customEvents` audit, AAU always-on until **delete**, and the 30-day evaluation.
+    - Distributed tracing: `operation_Id` / `id` / `operation_ParentId`, W3C `traceparent`, cloud role name/instance via `OTEL_SERVICE_NAME` / `service.instance.id`, classic vs workspace table names, Application map, end-to-end transactions, Azure Monitor traces (preview).
+    - CPU/memory/disk/network: host metrics vs guest (OTel PromQL or `InsightsMetrics`) vs app performance counters.
+    - GitHub Copilot agent logs: session logs, Agents tab, `gh agent-task`, commit → session links, Approve and run workflows, hooks, enterprise audit log.
+    - KQL in five moves, natural-language options, scenario → tool table, recent changes table.
+  - Mermaid diagrams: skills map, SRE Agent loop, trace flow, KQL decision map, lab overview.
+  - **Labs 0, A–D:**
+    - 0 (₹0): `rg-az401-day16` → Log Analytics (daily cap) → workspace-based `appi-az401-d16` → `id-az401-d16` with Monitoring Reader → two-role OpenTelemetry Python app (frontend → inventory) → Application map and end-to-end transaction.
+    - A (₹0): Azure DevOps WIF service connection → `az401-day16-trace-gate` runs the app on the hosted agent and gates on **KQL** (`az monitor app-insights query`: failure rate and p95 for this run's `cloud_RoleInstance`) → one passing and one failing run.
+    - B (₹0 + a few Copilot AI credits): public repo `vijayraavi/az401-day16-tracing` → OIDC environment → **Trace gate** workflow (`az monitor log-analytics query` on `AppRequests`) → **Copilot cloud agent** task via `gh agent-task` → session log, signed commits linking to the session, Approve and run workflows, optional hooks.
+    - C (₹0; optional VM ≈ ₹1/hour): KQL drills (trace by `operation_Id`, caller → callee join, p95/failure rate, `make-series` anomalies, process counters) → Azure Copilot NL → KQL (free) and the optional Observability Agent chat → optional VM host metrics and `InsightsMetrics` reference.
+    - D (docs-first ₹0; optional hands-on ≈ ₹150–₹500 active AAU under the evaluation): SRE Agent in Central India linked to your App Insights → Reader-level access → one investigation in Review mode → `customEvents` audit → **delete the same day**.
+  - User-run cleanup (VM and SRE Agent first; pipeline, service connection, federated credentials, repo; then `rg-az401-day16`) and cost notes.
+- [cheatsheet.md](cheatsheet.md): one-page summary
+- [infographic.png](infographic.png): visual summary (regenerate with `python3 make_infographic.py`)
+- [practice-questions.md](practice-questions.md): 5 exam-style questions with answers
