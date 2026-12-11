@@ -65,6 +65,7 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 | GitHub reusable workflows (calling-job keys, permissions, outputs), review pending deployments REST, Actions limits (30-day approval wait) | https://docs.github.com/en/actions/reference/workflows-and-actions/reusable-workflows, https://docs.github.com/en/rest/actions/workflow-runs#review-pending-deployments-for-a-workflow-run, https://docs.github.com/en/actions/reference/limits |
 | Log Analytics demo workspace API (`DEMO_WORKSPACE` / `DEMO_KEY`), sampling-aware KQL (`ItemCount`, `percentilew`) | https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/access-api, https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function?view=microsoft-fabric, https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-sampling |
 | Azure DevOps Sprints 282/283 (Copilot Cowork plugin, Agentic Autofix preview, GitHub Copilot app integration preview, Copilot Code Reviews for Azure Repos GA); secret scanning for Actions workflow logs GA (8 Dec 2026) | https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-282-update, https://learn.microsoft.com/en-us/azure/devops/release-notes/2026/sprint-283-update, https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/ |
+| Exam mechanics: duration (100/120 min), breaks lock seen questions, in-exam Microsoft Learn, scaled score 700, no guessing penalty; GitHub "Get rules for a branch" REST (effective rules, branch needn't exist); Azure SRE Agent run modes (Review vs Autonomous defaults) | https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience, https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports, https://docs.github.com/en/rest/repos/rules, https://learn.microsoft.com/en-us/azure/sre-agent/run-modes |
 
 ## Repo layout
 
@@ -72,7 +73,8 @@ The full sub-skill bullets are in the study guide link above. Build & release pi
 README.md          overview + full plan
 PLAN.md            day-by-day plan with weighting rationale
 day-01 … day-17/   lesson.md, cheatsheet.md, infographic.png, practice-questions.md
-day-18 … day-19/   README.md placeholder (date + topic), filled in on the day
+day-18/            lesson.md, mock-exam-1.md, mock-exam-2.md, error-log.md, cheatsheet.md, infographic.png, practice-questions.md
+day-19/            README.md placeholder (date + topic), filled in on the day
 ```
 
 ## Full 19-day plan
